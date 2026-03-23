@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+{% load static portfolio_tags %}
+
+{% block title %}Balakrishna — Full Stack Developer{% endblock %}
+
+{% block content %}
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-section" id="hero">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1" data-parallax="0.15"></div>
+    <div class="shape shape-2" data-parallax="0.25"></div>
+    <div class="shape shape-3" data-parallax="0.1"></div>
+  </div>
+  <div class="container">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6 hero-content" data-aos="fade-right">
+        <div class="hero-badge mb-3">
+          <span class="badge-dot"></span>
+          <span>Available for opportunities</span>
+        </div>
+        <h1 class="hero-greeting">Hi, I'm</h1>
+        <h1 class="hero-name glitch" data-text="Balakrishna">Balakrishna<br /><span class="text-gradient"></span></h1>
+        <div class="hero-title-wrapper">
+          <span class="hero-title-static">I'm a </span>
+          <span class="hero-title-dynamic" id="typingText"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+        <p class="hero-description mt-3">
+          Passionate Full Stack Developer crafting scalable web applications with Python, Django, and modern JavaScript frameworks. I turn complex problems into elegant digital solutions.
+        </p>
+        <div class="hero-actions mt-4">
+          <a href="{% url 'projects' %}" class="btn btn-primary-custom btn-lg me-3">
+            <i class="fas fa-rocket me-2"></i>View Projects
+          </a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-custom btn-lg">
+            <i class="fas fa-paper-plane me-2"></i>Contact Me
+          </a>
+        </div>
+        <div class="hero-social mt-4">
+          <a href="https://www.linkedin.com/in/balakrishna-bala/" target="_blank" class="social-icon-link" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/balakrishnabalakrishna577-sudo" target="_blank" class="social-icon-link" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:balakrishnabalakrishna577@mail.com" class="social-icon-link" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="tel:+917892934437" class="social-icon-link" aria-label="Phone">
+            <i class="fas fa-phone"></i>
+          </a>
+        </div>
+        <div class="hero-stats mt-5">
+          <div class="stat-item">
+            <span class="stat-number">3+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">20+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Certifications</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center hero-image-col" data-aos="fade-left">
+        <div class="hero-image-wrapper">
+          <div class="hero-image-ring"></div>
+          <div class="hero-image-ring ring-2"></div>
+          <div class="hero-avatar">
+            <img src="{% static 'images/photo.png' %}" alt="Balakrishna"
+                 class="hero-photo"
+                 onerror="this.src='https://ui-avatars.com/api/?name=Balakrishna&size=400&background=3B82F6&color=fff&bold=true&font-size=0.33'" />
+          </div>
+          <!-- Floating tech badges -->
+          <div class="tech-badge badge-python"><i class="devicon-python-plain"></i> Python</div>
+          <div class="tech-badge badge-django"><i class="devicon-django-plain"></i> Django</div>
+          <div class="tech-badge badge-js"><i class="devicon-javascript-plain"></i> JS</div>
+          <div class="tech-badge badge-react"><i class="devicon-react-original"></i> React</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <a href="#featured-projects">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll Down</span>
+    </a>
+  </div>
+</section>
+
+
+<!-- ===== FEATURED PROJECTS ===== -->
+<section class="section-padding bg-light-custom" id="featured-projects">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+      <p class="section-subtitle">A selection of my recent work</p>
+    </div>
+    <div class="row g-4 mt-2">
+      {% for project in featured_projects %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+        <div class="project-card">
+          <div class="project-card-img">
+            {% if project.image %}
+              <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+            {% else %}
+              <div class="project-placeholder">
+                <i class="fas fa-code"></i>
+              </div>
+            {% endif %}
+            <div class="project-overlay">
+              <div class="project-links">
+                {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" class="btn btn-sm btn-light"><i class="fas fa-external-link-alt me-1"></i>Live</a>{% endif %}
+                {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" class="btn btn-sm btn-dark"><i class="fab fa-github me-1"></i>Code</a>{% endif %}
+              </div>
+            </div>
+          </div>
+          <div class="project-card-body">
+            <h5 class="project-title">{{ project.title }}</h5>
+            <p class="project-desc">{{ project.description|truncatewords:20 }}</p>
+            <div class="tech-tags">
+              {% for tech in project.tech_list %}
+              <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+        <p class="text-muted">Projects coming soon. Check back later!</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <a href="{% url 'projects' %}" class="btn btn-primary-custom btn-lg">
+        View All Projects <i class="fas fa-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS SNAPSHOT ===== -->
+<section class="section-padding" id="skills-snapshot">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-tag">Expertise</span>
+      <h2 class="section-title">Tech <span class="text-gradient">Stack</span></h2>
+      <p class="section-subtitle">Technologies I work with daily</p>
+    </div>
+    <div class="tech-grid mt-4" data-aos="fade-up">
+      {% for skill in skills|slice:":12" %}
+      <div class="tech-pill" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}0">
+        <span>{{ skill.name }}</span>
+      </div>
+      {% empty %}
+      {% with tech_list="Python,Django,JavaScript,React,PostgreSQL,Git,Docker,REST APIs,HTML5,CSS3,Bootstrap,Linux" %}
+      {% for tech in tech_list|split:"," %}
+      <div class="tech-pill"><span>{{ tech }}</span></div>
+      {% endfor %}
+      {% endwith %}
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4" data-aos="fade-up">
+      <a href="{% url 'skills' %}" class="btn btn-outline-custom">Explore All Skills</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY HIRE ME ===== -->
+<section class="section-padding bg-light-custom" id="why-me">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="section-tag">Why Me?</span>
+        <h2 class="section-title mt-2">The Developer You've <span class="text-gradient">Been Looking For</span></h2>
+        <p class="about-text mt-3">I don't just write code — I build solutions. Every project I take on gets my full attention, clean architecture, and a focus on long-term maintainability.</p>
+        <div class="why-list mt-4">
+          <div class="why-item" data-aos="fade-right" data-aos-delay="0">
+            <div class="why-icon"><i class="fas fa-bolt"></i></div>
+            <div><h6>Fast Delivery</h6><p>I ship on time without cutting corners on quality.</p></div>
+          </div>
+          <div class="why-item" data-aos="fade-right" data-aos-delay="100">
+            <div class="why-icon"><i class="fas fa-comments"></i></div>
+            <div><h6>Clear Communication</h6><p>Regular updates, transparent progress, no surprises.</p></div>
+          </div>
+          <div class="why-item" data-aos="fade-right" data-aos-delay="200">
+            <div class="why-icon"><i class="fas fa-infinity"></i></div>
+            <div><h6>Scalable Code</h6><p>Built to grow — clean, documented, and maintainable.</p></div>
+          </div>
+          <div class="why-item" data-aos="fade-right" data-aos-delay="300">
+            <div class="why-icon"><i class="fas fa-heart"></i></div>
+            <div><h6>Passionate About Craft</h6><p>I genuinely love what I do — and it shows in the work.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <!-- Stats grid -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-box-number">3+</span>
+            <span class="stat-box-label">Years of Experience</span>
+            <i class="fas fa-calendar-alt stat-box-icon"></i>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-number">20+</span>
+            <span class="stat-box-label">Projects Completed</span>
+            <i class="fas fa-check-circle stat-box-icon"></i>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-number">10+</span>
+            <span class="stat-box-label">Certifications</span>
+            <i class="fas fa-certificate stat-box-icon"></i>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-number">100%</span>
+            <span class="stat-box-label">Client Satisfaction</span>
+            <i class="fas fa-star stat-box-icon"></i>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-number">5+</span>
+            <span class="stat-box-label">Tech Stacks</span>
+            <i class="fas fa-layer-group stat-box-icon"></i>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box-number">24h</span>
+            <span class="stat-box-label">Response Time</span>
+            <i class="fas fa-clock stat-box-icon"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPEN SOURCE / GITHUB STRIP ===== -->
+<section class="github-strip" id="github-strip">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="github-strip-content">
+          <div class="github-strip-icon"><i class="fab fa-github"></i></div>
+          <div>
+            <h4>Open Source Contributor</h4>
+            <p>Check out my projects, contributions, and code on GitHub. Always building, always learning.</p>
+            <a href="https://github.com/balakrishnabalakrishna577-sudo" target="_blank" class="btn btn-primary-custom mt-2">
+              <i class="fab fa-github me-2"></i>View GitHub Profile
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="github-activity-grid">
+          {% for i in "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35"|split:"," %}
+          <div class="gh-cell gh-cell-{{ forloop.counter|divisibleby:3|yesno:'3,0' }}{% if forloop.counter|divisibleby:5 %} gh-cell-5{% endif %}"></div>
+          {% endfor %}
+        </div>
+        <p class="gh-label">Contribution activity</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section">
+  <div class="container text-center" data-aos="zoom-in">
+    <h2 class="cta-title">Let's Build Something <span class="text-gradient">Amazing</span></h2>
+    <p class="cta-subtitle">Open to full-time roles, freelance projects, and collaborations.</p>
+    <div class="mt-4">
+      <a href="{% url 'contact' %}" class="btn btn-primary-custom btn-lg me-3">
+        <i class="fas fa-handshake me-2"></i>Hire Me
+      </a>
+      <a href="{% url 'resume_download' %}" class="btn btn-outline-light btn-lg">
+        <i class="fas fa-download me-2"></i>Download Resume
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Typing animation
+  const roles = ["Full Stack Developer", "Python Developer", "Django Expert", "Problem Solver", "Tech Enthusiast"];
+  let roleIndex = 0, charIndex = 0, isDeleting = false;
+  const el = document.getElementById('typingText');
+
+  function type() {
+    const current = roles[roleIndex];
+    el.textContent = isDeleting ? current.substring(0, charIndex--) : current.substring(0, charIndex++);
+    if (!isDeleting && charIndex === current.length + 1) {
+      setTimeout(() => { isDeleting = true; type(); }, 2000);
+      return;
+    }
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+    }
+    setTimeout(type, isDeleting ? 60 : 100);
+  }
+  type();
+</script>
+{% endblock %}

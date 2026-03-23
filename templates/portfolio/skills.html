@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Skills — Balakrishna{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container text-center" data-aos="fade-up">
+    <span class="section-tag">What I Know</span>
+    <h1 class="page-title">My <span class="text-gradient">Skills</span></h1>
+    <p class="page-subtitle">Technologies and tools I've mastered over the years.</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    {% if skill_categories %}
+      {% for category, skills in skill_categories.items %}
+      <div class="skill-category-block mb-5" data-aos="fade-up">
+        <h4 class="skill-category-title">
+          <span class="category-dot"></span>{{ category }}
+        </h4>
+        <div class="row g-4 mt-1 stagger-parent">
+          {% for skill in skills %}
+          <div class="col-md-6 col-lg-4 stagger-child" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+            <div class="skill-card">
+              <div class="skill-header">
+                {% if skill.icon_class %}
+                  <i class="{{ skill.icon_class }} skill-icon"></i>
+                {% else %}
+                  <i class="fas fa-code skill-icon"></i>
+                {% endif %}
+                <span class="skill-name">{{ skill.name }}</span>
+                <span class="skill-percent">{{ skill.proficiency }}%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="{{ skill.proficiency }}"></div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <!-- Default skills when DB is empty -->
+    {% for cat_data in default_skills %}
+    <div class="skill-category-block mb-5" data-aos="fade-up">
+      <h4 class="skill-category-title"><span class="category-dot"></span>{{ cat_data.0 }}</h4>
+      <div class="row g-4 mt-1 stagger-parent">
+        {% for item in cat_data.1 %}
+        <div class="col-md-6 col-lg-4 stagger-child" data-aos="fade-up">
+          <div class="skill-card">
+            <div class="skill-header">
+              <i class="fas fa-code skill-icon"></i>
+              <span class="skill-name">{{ item.0 }}</span>
+              <span class="skill-percent">{{ item.1 }}%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="{{ item.1 }}"></div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        bar.style.width = bar.dataset.width + '%';
+        observer.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.skill-bar-fill').forEach(bar => observer.observe(bar));
+</script>
+{% endblock %}

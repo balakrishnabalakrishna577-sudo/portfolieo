@@ -1,0 +1,26 @@
+[
+  {"model": "portfolio.skill", "pk": 1, "fields": {"name": "Python", "category": "programming", "proficiency": 92, "icon_class": "devicon-python-plain colored", "order": 1}},
+  {"model": "portfolio.skill", "pk": 2, "fields": {"name": "JavaScript", "category": "programming", "proficiency": 85, "icon_class": "devicon-javascript-plain colored", "order": 2}},
+  {"model": "portfolio.skill", "pk": 3, "fields": {"name": "Java", "category": "programming", "proficiency": 75, "icon_class": "devicon-java-plain colored", "order": 3}},
+  {"model": "portfolio.skill", "pk": 4, "fields": {"name": "HTML5", "category": "web", "proficiency": 95, "icon_class": "devicon-html5-plain colored", "order": 1}},
+  {"model": "portfolio.skill", "pk": 5, "fields": {"name": "CSS3", "category": "web", "proficiency": 90, "icon_class": "devicon-css3-plain colored", "order": 2}},
+  {"model": "portfolio.skill", "pk": 6, "fields": {"name": "Bootstrap", "category": "web", "proficiency": 90, "icon_class": "devicon-bootstrap-plain colored", "order": 3}},
+  {"model": "portfolio.skill", "pk": 7, "fields": {"name": "React", "category": "web", "proficiency": 78, "icon_class": "devicon-react-original colored", "order": 4}},
+  {"model": "portfolio.skill", "pk": 8, "fields": {"name": "Django", "category": "backend", "proficiency": 90, "icon_class": "devicon-django-plain", "order": 1}},
+  {"model": "portfolio.skill", "pk": 9, "fields": {"name": "REST APIs", "category": "backend", "proficiency": 88, "icon_class": "fas fa-plug", "order": 2}},
+  {"model": "portfolio.skill", "pk": 10, "fields": {"name": "PostgreSQL", "category": "database", "proficiency": 82, "icon_class": "devicon-postgresql-plain colored", "order": 1}},
+  {"model": "portfolio.skill", "pk": 11, "fields": {"name": "MySQL", "category": "database", "proficiency": 80, "icon_class": "devicon-mysql-plain colored", "order": 2}},
+  {"model": "portfolio.skill", "pk": 12, "fields": {"name": "SQLite", "category": "database", "proficiency": 85, "icon_class": "fas fa-database", "order": 3}},
+  {"model": "portfolio.skill", "pk": 13, "fields": {"name": "Git", "category": "tools", "proficiency": 88, "icon_class": "devicon-git-plain colored", "order": 1}},
+  {"model": "portfolio.skill", "pk": 14, "fields": {"name": "Docker", "category": "tools", "proficiency": 72, "icon_class": "devicon-docker-plain colored", "order": 2}},
+  {"model": "portfolio.skill", "pk": 15, "fields": {"name": "Linux", "category": "tools", "proficiency": 80, "icon_class": "devicon-linux-plain", "order": 3}},
+
+  {"model": "portfolio.project", "pk": 1, "fields": {"title": "E-Commerce Platform", "description": "A full-featured e-commerce web application with product management, cart, payment integration, and order tracking. Built with Django REST Framework and React.", "technologies": "Python, Django, React, PostgreSQL, Stripe API, Docker", "image": null, "github_url": "https://github.com/balakrishna-bala", "live_url": "", "is_featured": true, "order": 1, "created_at": "2024-01-15T10:00:00Z"}},
+  {"model": "portfolio.project", "pk": 2, "fields": {"title": "Task Management App", "description": "A collaborative project management tool with real-time updates, team workspaces, Kanban boards, and deadline tracking.", "technologies": "Django, WebSockets, JavaScript, Bootstrap, SQLite", "image": null, "github_url": "https://github.com/balakrishna-bala", "live_url": "", "is_featured": true, "order": 2, "created_at": "2024-02-10T10:00:00Z"}},
+  {"model": "portfolio.project", "pk": 3, "fields": {"title": "Portfolio Website", "description": "This very portfolio website — a modern, responsive Django application with admin panel, blog, and contact form.", "technologies": "Python, Django, Bootstrap 5, JavaScript, SQLite", "image": null, "github_url": "https://github.com/balakrishna-bala", "live_url": "", "is_featured": true, "order": 3, "created_at": "2024-03-01T10:00:00Z"}},
+
+  {"model": "portfolio.certification", "pk": 1, "fields": {"name": "AWS Certified Cloud Practitioner", "organization": "Amazon Web Services", "year": 2023, "credential_url": "", "image": null, "order": 1}},
+  {"model": "portfolio.certification", "pk": 2, "fields": {"name": "Python for Everybody", "organization": "Coursera / University of Michigan", "year": 2022, "credential_url": "", "image": null, "order": 2}},
+  {"model": "portfolio.certification", "pk": 3, "fields": {"name": "Meta Front-End Developer", "organization": "Meta / Coursera", "year": 2023, "credential_url": "", "image": null, "order": 3}},
+  {"model": "portfolio.certification", "pk": 4, "fields": {"name": "Django REST Framework", "organization": "Udemy", "year": 2023, "credential_url": "", "image": null, "order": 4}}
+]

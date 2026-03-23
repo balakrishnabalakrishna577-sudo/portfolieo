@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static portfolio_tags %}
+{% block title %}About — Balakrishna{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="page-header">
+  <div class="container text-center" data-aos="fade-up">
+    <span class="section-tag">Get to Know Me</span>
+    <h1 class="page-title">About <span class="text-gradient">Me</span></h1>
+    <p class="page-subtitle">Passionate developer, lifelong learner, problem solver.</p>
+  </div>
+</section>
+
+<!-- About Content -->
+<section class="section-padding">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Photo -->
+      <div class="col-lg-5 text-center" data-aos="fade-right">
+        <div class="about-image-wrapper">
+          <img src="{% static 'images/photo.png' %}" alt="Balakrishna" class="about-photo"
+               onerror="this.src='https://ui-avatars.com/api/?name=Balakrishna&size=500&background=3B82F6&color=fff&bold=true&font-size=0.33'" />
+          <div class="about-image-decoration"></div>
+        </div>
+      </div>
+      <!-- Info -->
+      <div class="col-lg-7" data-aos="fade-left">
+        <span class="section-tag">Who I Am</span>
+        <h2 class="section-title mt-2">Balakrishna <span class="text-gradient"></span></h2>
+        <h5 class="text-muted mb-4">Full Stack Developer · Python Enthusiast · Tech Explorer</h5>
+        <p class="about-text">
+          I'm a passionate Full Stack Developer with expertise in building scalable, high-performance web applications. With a strong foundation in Python and Django, I craft backend systems that are robust, secure, and maintainable.
+        </p>
+        <p class="about-text">
+          On the frontend, I bring designs to life using modern JavaScript, React, and Bootstrap — always keeping user experience at the forefront. I believe great software is the intersection of clean code and thoughtful design.
+        </p>
+        <div class="about-info-grid mt-4">
+          <div class="info-item"><span class="info-label"><i class="fas fa-user me-2"></i>Name</span><span class="info-value">Balakrishna</span></div>
+          <div class="info-item"><span class="info-label"><i class="fas fa-map-marker-alt me-2"></i>Location</span><span class="info-value">India</span></div>
+          <div class="info-item"><span class="info-label"><i class="fas fa-briefcase me-2"></i>Role</span><span class="info-value">Full Stack Developer</span></div>
+          <div class="info-item"><span class="info-label"><i class="fas fa-envelope me-2"></i>Email</span><span class="info-value">balakrishnabalakrishna577@mail.com</span></div>
+          <div class="info-item"><span class="info-label"><i class="fas fa-phone me-2"></i>Phone</span><span class="info-value">+91 7892934437</span></div>
+          <div class="info-item"><span class="info-label"><i class="fas fa-graduation-cap me-2"></i>Degree</span><span class="info-value">B.Tech / B.E. Computer Science</span></div>
+          <div class="info-item"><span class="info-label"><i class="fas fa-circle me-2 text-success"></i>Status</span><span class="info-value">Open to Opportunities</span></div>
+        </div>
+        <div class="mt-4">
+          <a href="{% url 'resume_download' %}" class="btn btn-primary-custom me-3">
+            <i class="fas fa-download me-2"></i>Download Resume
+          </a>
+          <a href="{% url 'contact' %}" class="btn btn-outline-custom">
+            <i class="fas fa-paper-plane me-2"></i>Get In Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section class="section-padding bg-light-custom">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-tag">Academic Background</span>
+      <h2 class="section-title">Education <span class="text-gradient">Journey</span></h2>
+    </div>
+    <div class="row g-4 mt-2">
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+        <div class="education-card">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+          <div class="edu-content">
+            <h5>Bachelor of Technology</h5>
+            <p class="edu-field">Computer Science & Engineering</p>
+            <p class="edu-institution"><i class="fas fa-map-marker-alt me-1"></i>Your University Name</p>
+            <span class="edu-year">2018 – 2022</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="education-card">
+          <div class="edu-icon"><i class="fas fa-school"></i></div>
+          <div class="edu-content">
+            <h5>Higher Secondary Education</h5>
+            <p class="edu-field">Mathematics, Physics, Computer Science</p>
+            <p class="edu-institution"><i class="fas fa-map-marker-alt me-1"></i>Your School Name</p>
+            <span class="edu-year">2016 – 2018</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interests -->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-header text-center" data-aos="fade-up">
+      <span class="section-tag">Beyond Code</span>
+      <h2 class="section-title">Personal <span class="text-gradient">Interests</span></h2>
+    </div>
+    <div class="row g-4 mt-2 justify-content-center">
+      {% with interests="Open Source,Tech Blogging,Problem Solving,UI/UX Design,Cloud Computing,Reading,Hackathons,Mentoring" %}
+      {% for interest in interests|split:"," %}
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0 }}0">
+        <div class="interest-card text-center">
+          <div class="interest-icon">
+            {% if forloop.counter == 1 %}<i class="fab fa-github"></i>
+            {% elif forloop.counter == 2 %}<i class="fas fa-pen-nib"></i>
+            {% elif forloop.counter == 3 %}<i class="fas fa-puzzle-piece"></i>
+            {% elif forloop.counter == 4 %}<i class="fas fa-palette"></i>
+            {% elif forloop.counter == 5 %}<i class="fas fa-cloud"></i>
+            {% elif forloop.counter == 6 %}<i class="fas fa-book"></i>
+            {% elif forloop.counter == 7 %}<i class="fas fa-trophy"></i>
+            {% else %}<i class="fas fa-chalkboard-teacher"></i>{% endif %}
+          </div>
+          <p class="interest-label">{{ interest }}</p>
+        </div>
+      </div>
+      {% endfor %}
+      {% endwith %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

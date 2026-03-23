@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" fill="none">
+  <defs>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#3B82F6" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Icon: rounded square with glow -->
+  <rect x="1" y="5" width="42" height="42" rx="12" fill="url(#boxGrad)" filter="url(#shadow)"/>
+
+  <!-- Inner highlight -->
+  <rect x="1" y="5" width="42" height="20" rx="12" fill="white" opacity="0.08"/>
+
+  <!-- Letter B -->
+  <text x="22" y="34"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="27" font-weight="bold"
+        text-anchor="middle" fill="#FFFFFF"
+        style="letter-spacing:-1px">B</text>
+
+  <!-- Vertical separator line -->
+  <line x1="56" y1="12" x2="56" y2="40" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Name: Balakrishna -->
+  <text x="68" y="25"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="17" font-weight="800"
+        fill="url(#textGrad)"
+        letter-spacing="0.3">Balakrishna</text>
+
+  <!-- Dot accent -->
+  <circle cx="178" cy="21" r="3" fill="#3B82F6" opacity="0.7"/>
+
+  <!-- Tagline -->
+  <text x="68" y="39"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="8" font-weight="500"
+        fill="#64748B" letter-spacing="2.2">FULL STACK DEVELOPER</text>
+</svg>

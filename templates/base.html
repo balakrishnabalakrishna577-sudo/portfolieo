@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Balakrishna — Full Stack Developer. Building modern web applications with Python, Django, and JavaScript." />
+  <meta name="keywords" content="Balakrishna, Full Stack Developer, Python, Django, Portfolio" />
+  <meta name="author" content="Balakrishna" />
+  <title>{% block title %}Balakrishna — Full Stack Developer{% endblock %}</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}" />
+  <link rel="shortcut icon" href="{% static 'images/favicon.svg' %}" />
+  <meta name="theme-color" content="#3B82F6" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Devicons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/features.css' %}" />
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- ===== PAGE LOADER ===== -->
+  <div id="page-loader">
+    <div class="loader-logo">B</div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    <div class="loader-text">Loading...</div>
+  </div>
+
+  <!-- ===== SCROLL PROGRESS ===== -->
+  <div id="scroll-progress-container"><div id="scroll-progress"></div></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+
+      <!-- Logo -->
+      <a class="navbar-brand" href="{% url 'home' %}">
+        <img src="{% static 'images/logo-white.svg' %}" alt="Balakrishna Logo" class="navbar-logo" />
+      </a>
+
+      <!-- Mobile toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <span class="nav-toggler-bar"></span>
+        <span class="nav-toggler-bar"></span>
+        <span class="nav-toggler-bar"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}"><span>Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}"><span>About</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'skills' %}"><span>Skills</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'experience' %}"><span>Experience</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'projects' %}"><span>Projects</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'certifications' %}"><span>Certs</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'blog' %}"><span>Blog</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}"><span>Contact</span></a></li>
+        </ul>
+
+        <!-- Right side -->
+        <div class="nav-right ms-3 d-flex align-items-center gap-3">
+          <span id="live-clock"></span>
+
+          <!-- Color Switcher in Navbar -->
+          <div id="color-switcher" class="nav-color-switcher">
+            <button id="color-switcher-toggle" aria-label="Change accent color" title="Change accent color">
+              <i class="fas fa-palette"></i>
+            </button>
+            <div id="color-switcher-panel">
+              <p class="color-switcher-label">Accent</p>
+              <div class="color-swatches">
+                <button class="swatch active" data-color="cyan"   style="background:#00D4FF"><span class="swatch-name">Cyan</span><span class="swatch-check">✓</span></button>
+                <button class="swatch"        data-color="green"  style="background:#00FF88"><span class="swatch-name">Green</span><span class="swatch-check">✓</span></button>
+                <button class="swatch"        data-color="purple" style="background:#A855F7"><span class="swatch-name">Purple</span><span class="swatch-check">✓</span></button>
+                <button class="swatch"        data-color="gold"   style="background:#FFD700"><span class="swatch-name">Gold</span><span class="swatch-check">✓</span></button>
+                <button class="swatch"        data-color="pink"   style="background:#FF6EB4"><span class="swatch-name">Pink</span><span class="swatch-check">✓</span></button>
+              </div>
+            </div>
+          </div>
+
+          <a href="{% url 'resume_download' %}" class="btn-resume">
+            <i class="fas fa-download"></i>
+            <span>Resume</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== MESSAGES ===== -->
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+      <i class="fas fa-check-circle me-2"></i>{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+
+    <!-- Top wave -->
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#0F172A"/>
+      </svg>
+    </div>
+
+    <div class="footer-body">
+      <div class="container">
+        <div class="row g-5">
+
+          <!-- Brand col -->
+          <div class="col-lg-4 col-md-6">
+            <a href="{% url 'home' %}">
+              <img src="{% static 'images/logo-white.svg' %}" alt="Balakrishna" class="footer-logo mb-3" />
+            </a>
+            <p class="footer-desc">
+              Full Stack Developer passionate about building clean, scalable, and impactful web applications.
+            </p>
+            <div class="footer-social mt-4">
+              <a href="https://www.linkedin.com/in/balakrishna-bala/" target="_blank" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://github.com/balakrishnabalakrishna577-sudo" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+              </a>
+              <a href="mailto:balakrishnabalakrishna577@mail.com" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a href="tel:+917892934437" aria-label="Phone">
+                <i class="fas fa-phone"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick links -->
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="footer-heading">Navigate</h6>
+            <ul class="footer-nav-list">
+              <li><a href="{% url 'home' %}"><i class="fas fa-chevron-right"></i>Home</a></li>
+              <li><a href="{% url 'about' %}"><i class="fas fa-chevron-right"></i>About</a></li>
+              <li><a href="{% url 'skills' %}"><i class="fas fa-chevron-right"></i>Skills</a></li>
+              <li><a href="{% url 'experience' %}"><i class="fas fa-chevron-right"></i>Experience</a></li>
+              <li><a href="{% url 'projects' %}"><i class="fas fa-chevron-right"></i>Projects</a></li>
+            </ul>
+          </div>
+
+          <!-- More links -->
+          <div class="col-lg-2 col-md-6 col-6">
+            <h6 class="footer-heading">More</h6>
+            <ul class="footer-nav-list">
+              <li><a href="{% url 'certifications' %}"><i class="fas fa-chevron-right"></i>Certifications</a></li>
+              <li><a href="{% url 'blog' %}"><i class="fas fa-chevron-right"></i>Blog</a></li>
+              <li><a href="{% url 'contact' %}"><i class="fas fa-chevron-right"></i>Contact</a></li>
+              <li><a href="{% url 'resume_download' %}"><i class="fas fa-chevron-right"></i>Resume</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact info -->
+          <div class="col-lg-4 col-md-6">
+            <h6 class="footer-heading">Get In Touch</h6>
+            <ul class="footer-contact-list">
+              <li>
+                <span class="footer-contact-icon"><i class="fas fa-envelope"></i></span>
+                <a href="mailto:balakrishnabalakrishna577@mail.com">balakrishnabalakrishna577@mail.com</a>
+              </li>
+              <li>
+                <span class="footer-contact-icon"><i class="fas fa-phone"></i></span>
+                <a href="tel:+917892934437">+91 7892934437</a>
+              </li>
+              <li>
+                <span class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+                <span>India</span>
+              </li>
+              <li>
+                <span class="footer-contact-icon"><i class="fas fa-circle text-success" style="font-size:0.6rem"></i></span>
+                <span>Available for opportunities</span>
+              </li>
+            </ul>
+            <a href="{% url 'contact' %}" class="btn btn-primary-custom btn-sm mt-3">
+              <i class="fas fa-paper-plane me-2"></i>Say Hello
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start">
+            <p>&copy; 2026 <span class="footer-name-accent">Balakrishna</span>. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+            <p>Crafted with <i class="fas fa-heart footer-heart"></i> using <span class="footer-name-accent">Django</span> &amp; <span class="footer-name-accent">Bootstrap</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toast-container"></div>
+
+  <!-- ===== TERMINAL TRIGGER ===== -->
+  <button id="terminal-trigger" onclick="toggleTerminal()">
+    <i class="fas fa-terminal"></i> Terminal
+  </button>
+
+  <!-- ===== TERMINAL PANEL ===== -->
+  <div id="terminal-panel">
+    <div class="terminal-header">
+      <span class="terminal-dot t-dot-red" onclick="closeTerminal()"></span>
+      <span class="terminal-dot t-dot-yellow"></span>
+      <span class="terminal-dot t-dot-green"></span>
+      <span class="terminal-title">visitor@balakrishna-portfolio ~ bash</span>
+      <button class="terminal-close-btn" onclick="closeTerminal()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div id="terminal-output"></div>
+    <div class="terminal-input-row">
+      <span>visitor@portfolio:~$</span>
+      <input type="text" id="terminal-input" placeholder="type 'help' for commands..." autocomplete="off" spellcheck="false" />
+    </div>
+  </div>
+
+  <!-- ===== KEYBOARD SHORTCUT HELP ===== -->
+  <div id="shortcut-help">
+    <div class="shortcut-panel">
+      <h4><i class="fas fa-keyboard me-2"></i>Keyboard Shortcuts</h4>
+      <div class="shortcut-grid">
+        <div class="shortcut-item"><span class="shortcut-key">H</span><span>Home</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">A</span><span>About</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">S</span><span>Skills</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">P</span><span>Projects</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">C</span><span>Contact</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">E</span><span>Experience</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">B</span><span>Blog</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">`</span><span>Terminal</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">?</span><span>This panel</span></div>
+        <div class="shortcut-item"><span class="shortcut-key">ESC</span><span>Close panels</span></div>
+      </div>
+      <div class="shortcut-close">Press <kbd>ESC</kbd> or click outside to close</div>
+    </div>
+  </div>
+
+  <!-- ===== SHORTCUT HINT ===== -->
+  <div id="shortcut-hint">Press <kbd>?</kbd> for shortcuts &nbsp;|&nbsp; <kbd>`</kbd> for terminal</div>
+
+  <!-- Custom JS -->
+  <script src="{% static 'js/main.js' %}"></script>
+  <!-- Advanced Features JS -->
+  <script src="{% static 'js/features.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

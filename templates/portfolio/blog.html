@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Blog — Balakrishna{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container text-center" data-aos="fade-up">
+    <span class="section-tag">Thoughts & Insights</span>
+    <h1 class="page-title">Tech <span class="text-gradient">Blog</span></h1>
+    <p class="page-subtitle">Sharing knowledge, experiences, and learnings from the dev world.</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="row g-4">
+      {% for post in posts %}
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+        <div class="blog-card h-100">
+          {% if post.image %}
+          <div class="blog-card-img"><img src="{{ post.image.url }}" alt="{{ post.title }}" /></div>
+          {% else %}
+          <div class="blog-card-img blog-placeholder"><i class="fas fa-pen-nib fa-2x"></i></div>
+          {% endif %}
+          <div class="blog-card-body">
+            <span class="blog-date"><i class="fas fa-calendar me-1"></i>{{ post.created_at|date:"M d, Y" }}</span>
+            <h5 class="blog-title mt-2">{{ post.title }}</h5>
+            <p class="blog-excerpt">{{ post.excerpt|truncatewords:20 }}</p>
+          </div>
+          <div class="blog-card-footer">
+            <a href="{% url 'blog_detail' post.slug %}" class="btn btn-sm btn-primary-custom">
+              Read More <i class="fas fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5" data-aos="fade-up">
+        <i class="fas fa-pen-nib fa-4x text-muted mb-4"></i>
+        <h4 class="text-muted">Blog posts coming soon</h4>
+        <p class="text-muted">I'm working on some great content. Stay tuned!</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

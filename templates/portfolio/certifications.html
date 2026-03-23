@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load portfolio_tags %}
+{% block title %}Certifications — Balakrishna{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container text-center" data-aos="fade-up">
+    <span class="section-tag">Credentials</span>
+    <h1 class="page-title">My <span class="text-gradient">Certifications</span></h1>
+    <p class="page-subtitle">Continuous learning and professional development.</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="row g-4 stagger-parent">
+      {% for cert in certifications %}
+      <div class="col-md-6 col-lg-4 stagger-child" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+        <div class="cert-card">
+          {% if cert.image %}
+          <div class="cert-image"><img src="{{ cert.image.url }}" alt="{{ cert.name }}" /></div>
+          {% else %}
+          <div class="cert-icon-wrapper"><i class="fas fa-certificate"></i></div>
+          {% endif %}
+          <div class="cert-body">
+            <h5 class="cert-name">{{ cert.name }}</h5>
+            <p class="cert-org"><i class="fas fa-building me-1"></i>{{ cert.organization }}</p>
+            <span class="cert-year"><i class="fas fa-calendar me-1"></i>{{ cert.year }}</span>
+          </div>
+          {% if cert.credential_url %}
+          <div class="cert-footer">
+            <a href="{{ cert.credential_url }}" target="_blank" class="btn btn-sm btn-primary-custom w-100">
+              <i class="fas fa-external-link-alt me-1"></i>View Credential
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      {% with cert_list="AWS Cloud Practitioner,Google Professional Developer,Meta Front-End Developer,Django REST Framework,React Developer,Python for Data Science,Docker Certified,Kubernetes Fundamentals,Git & GitHub,Agile Scrum Master" %}
+      {% for cert in cert_list|split:"," %}
+      <div class="col-md-6 col-lg-4 stagger-child" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}0">
+        <div class="cert-card">
+          <div class="cert-icon-wrapper"><i class="fas fa-certificate"></i></div>
+          <div class="cert-body">
+            <h5 class="cert-name">{{ cert }}</h5>
+            <p class="cert-org"><i class="fas fa-building me-1"></i>Issuing Organization</p>
+            <span class="cert-year"><i class="fas fa-calendar me-1"></i>2023</span>
+          </div>
+          <div class="cert-footer">
+            <a href="#" class="btn btn-sm btn-primary-custom w-100">
+              <i class="fas fa-external-link-alt me-1"></i>View Credential
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endwith %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

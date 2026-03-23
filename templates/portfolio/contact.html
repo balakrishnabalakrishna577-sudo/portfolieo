@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Contact — Balakrishna{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+  <div class="container text-center" data-aos="fade-up">
+    <span class="section-tag">Let's Connect</span>
+    <h1 class="page-title">Get In <span class="text-gradient">Touch</span></h1>
+    <p class="page-subtitle">Have a project in mind? Let's talk about it.</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Contact Info -->
+      <div class="col-lg-5" data-aos="fade-right">
+        <h3 class="mb-4">Let's work <span class="text-gradient">together</span></h3>
+        <p class="text-muted mb-4">
+          I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Drop me a message and I'll get back to you within 24 hours.
+        </p>
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <p class="contact-info-label">Email</p>
+              <a href="mailto:balakrishnabalakrishna577@mail.com" class="contact-info-value" data-copy="balakrishnabalakrishna577@mail.com">balakrishnabalakrishna577@mail.com</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <p class="contact-info-label">Phone</p>
+              <a href="tel:+917892934437" class="contact-info-value">+91 7892934437</a>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <p class="contact-info-label">Location</p>
+              <p class="contact-info-value">India</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <p class="contact-info-label">Response Time</p>
+              <p class="contact-info-value">Within 24 hours</p>
+            </div>
+          </div>
+        </div>
+        <div class="social-links mt-4">
+          <a href="https://www.linkedin.com/in/balakrishna-bala/" target="_blank" class="social-icon-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/balakrishnabalakrishna577-sudo" target="_blank" class="social-icon-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="mailto:balakrishnabalakrishna577@mail.com" class="social-icon-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="tel:+917892934437" class="social-icon-link" aria-label="Phone"><i class="fas fa-phone"></i></a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="contact-form-card">
+          <h4 class="mb-4">Send a Message</h4>
+          <form method="POST" action="{% url 'contact' %}" id="contactForm" novalidate>
+            {% csrf_token %}
+            <div class="mb-4">
+              <label for="{{ form.name.id_for_label }}" class="form-label">Full Name</label>
+              {{ form.name }}
+              {% if form.name.errors %}
+              <div class="invalid-feedback d-block">{{ form.name.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="mb-4">
+              <label for="{{ form.email.id_for_label }}" class="form-label">Email Address</label>
+              {{ form.email }}
+              {% if form.email.errors %}
+              <div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <div class="mb-4">
+              <label for="{{ form.message.id_for_label }}" class="form-label">Message</label>
+              {{ form.message }}
+              {% if form.message.errors %}
+              <div class="invalid-feedback d-block">{{ form.message.errors.0 }}</div>
+              {% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100" id="submitBtn">
+              <i class="fas fa-paper-plane me-2"></i>Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function() {
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    btn.disabled = true;
+  });
+</script>
+{% endblock %}
